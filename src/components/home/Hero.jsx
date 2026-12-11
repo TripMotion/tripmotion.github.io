@@ -43,27 +43,28 @@ export default function Hero() {
         ))}
       </div>
 
-      <div className="relative mx-auto grid w-full max-w-6xl items-end gap-12 px-5 pb-24 pt-32 lg:grid-cols-[1.25fr_0.75fr]">
-        <div>
-          <p className="hero-rise flex items-center gap-3 text-xs font-bold uppercase tracking-[0.28em] text-brand-light" style={{ '--delay': '100ms' }}>
-            <span className="h-px w-10 bg-brand-light" />Agra · Fatehpur Sikri · Mathura · Vrindavan
+      <div className="relative mx-auto grid w-full max-w-6xl items-end gap-10 px-5 pb-20 pt-28 sm:pb-24 sm:pt-32 lg:grid-cols-[1.25fr_0.75fr] lg:gap-12">
+        <div className="min-w-0">
+          <p className="hero-rise flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.2em] text-brand-light sm:text-xs sm:tracking-[0.28em]" style={{ '--delay': '100ms' }}>
+            <span className="h-px w-8 shrink-0 bg-brand-light sm:w-10" />
+            <span className="min-w-0">Agra · Fatehpur Sikri · Mathura · Vrindavan</span>
           </p>
           <h1 className="hero-rise mt-6 max-w-3xl text-white" style={{ '--delay': '220ms' }}>
             The Taj, the forts, <span className="text-brand-light">& Krishna&apos;s lanes.</span>
           </h1>
-          <p className="hero-rise mt-6 max-w-xl text-lg text-white/90" style={{ '--delay': '340ms' }}>{site.description}</p>
-          <div className="hero-rise mt-9 flex flex-wrap gap-4" style={{ '--delay': '460ms' }}>
-            <Link to="/packages" className="btn-shine inline-flex items-center gap-2 rounded-full bg-brand-light px-8 py-3.5 font-semibold text-ink transition hover:bg-white">
+          <p className="hero-rise mt-6 max-w-xl text-base text-white/90 sm:text-lg" style={{ '--delay': '340ms' }}>{site.description}</p>
+          <div className="hero-rise mt-8 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:gap-4" style={{ '--delay': '460ms' }}>
+            <Link to="/packages" className="btn-shine inline-flex items-center justify-center gap-2 rounded-full bg-brand-light px-7 py-3.5 font-semibold text-ink transition hover:bg-white sm:px-8">
               <Play size={17} fill="currentColor" />Explore itineraries
             </Link>
             <EnquiryButton
               text={defaultEnquiry}
-              className="btn-shine border-2 border-white/80 text-white hover:bg-white hover:text-ink"
+              className="btn-shine w-full border-2 border-white/80 text-white hover:bg-white hover:text-ink sm:w-auto"
             >
               Get a WhatsApp quote
             </EnquiryButton>
           </div>
-          <div className="hero-rise mt-10 flex flex-wrap gap-x-8 gap-y-3 text-sm text-white/80" style={{ '--delay': '580ms' }}>
+          <div className="hero-rise mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/80 sm:mt-10 sm:gap-x-8 sm:gap-y-3" style={{ '--delay': '580ms' }}>
             <span><b className="text-brand-light">1</b> day tour</span>
             <span><b className="text-brand-light">2</b> days / 1 night</span>
             <span><b className="text-brand-light">3</b> days / 2 nights</span>

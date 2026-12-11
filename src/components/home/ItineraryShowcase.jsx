@@ -48,24 +48,24 @@ export default function ItineraryShowcase() {
         </div>
       </Reveal>
 
-      <div key={p.slug} className="fade-up grid gap-10 lg:grid-cols-[1.5fr_0.85fr]">
-        <div className="space-y-10">
+      <div key={p.slug} className="fade-up grid gap-8 lg:grid-cols-[1.5fr_0.85fr] lg:gap-10">
+        <div className="min-w-0 space-y-8 sm:space-y-10">
           {days.map((group, dayIndex) => (
             <div key={group.day}>
-              <div className="mb-5 flex items-center gap-4">
-                <span className="rounded-full bg-brand px-4 py-1 text-xs font-bold uppercase tracking-[0.2em] text-white">{group.day}</span>
-                <span className="h-px flex-1 bg-line" />
-                <span className="text-xs font-semibold uppercase tracking-widest text-sea">{group.stops.length} stops</span>
+              <div className="mb-5 flex items-center gap-3 sm:gap-4">
+                <span className="shrink-0 rounded-full bg-brand px-3 py-1 text-xs font-bold uppercase tracking-[0.2em] text-white sm:px-4">{group.day}</span>
+                <span className="h-px min-w-0 flex-1 bg-line" />
+                <span className="shrink-0 text-[11px] font-semibold uppercase tracking-widest text-sea sm:text-xs">{group.stops.length} stops</span>
               </div>
-              <ol className="relative space-y-7 border-l-2 border-brand/25 pl-7">
+              <ol className="relative space-y-6 border-l-2 border-brand/25 pl-5 sm:space-y-7 sm:pl-7">
                 {group.stops.map((stop, i) => (
                   <li key={stop.title} className="fade-up relative" style={{ '--delay': `${dayIndex * 90 + i * 70}ms` }}>
-                    <span className="timeline-dot absolute -left-[34px] top-1.5 h-4 w-4 rounded-full border-[3px] border-white bg-brand-light" />
-                    <div className="flex flex-wrap items-baseline gap-x-3">
-                      <span className="font-display text-sm text-sea">{stop.time}</span>
-                      <h3 className="text-xl font-bold">{stop.title}</h3>
+                    <span className="timeline-dot absolute -left-[27px] top-1.5 h-3.5 w-3.5 rounded-full border-[3px] border-white bg-brand-light sm:-left-[35px] sm:h-4 sm:w-4" />
+                    <div className="flex flex-col gap-0.5 sm:flex-row sm:flex-wrap sm:items-baseline sm:gap-x-3">
+                      <span className="shrink-0 font-display text-sm text-sea">{stop.time}</span>
+                      <h3 className="min-w-0 text-lg font-bold leading-snug sm:text-xl">{stop.title}</h3>
                     </div>
-                    <p className="mt-1.5 text-sm">{stop.text}</p>
+                    <p className="mt-1.5 text-sm leading-relaxed">{stop.text}</p>
                   </li>
                 ))}
               </ol>
@@ -73,9 +73,9 @@ export default function ItineraryShowcase() {
           ))}
         </div>
 
-        <aside className="card-lift h-fit rounded-3xl bg-white p-7 shadow-xl ring-1 ring-ink/5 lg:sticky lg:top-24">
+        <aside className="card-lift h-fit min-w-0 rounded-3xl bg-white p-6 shadow-xl ring-1 ring-ink/5 sm:p-7 lg:sticky lg:top-24">
           <div className="flex items-center gap-2 text-sea">
-            <Sparkles size={17} />
+            <Sparkles size={17} className="shrink-0" />
             <span className="text-xs font-bold uppercase tracking-[0.2em]">{p.badge} itinerary</span>
           </div>
           <h3 className="mt-3 text-2xl">{p.title}</h3>
@@ -86,8 +86,9 @@ export default function ItineraryShowcase() {
             <p className="text-xs font-bold uppercase tracking-widest text-slate-500">Places covered</p>
             <ul className="mt-3 flex flex-wrap gap-2">
               {p.highlights.map((h) => (
-                <li key={h} className="flex items-center gap-1.5 rounded-full bg-mist px-3 py-1.5 text-xs font-medium text-ink">
-                  <Check size={13} className="text-brand" />{h}
+                <li key={h} className="inline-flex max-w-full items-start gap-1.5 rounded-full bg-mist px-3 py-1.5 text-xs font-medium text-ink">
+                  <Check size={13} className="mt-0.5 shrink-0 text-brand" />
+                  <span className="min-w-0">{h}</span>
                 </li>
               ))}
             </ul>

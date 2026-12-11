@@ -11,7 +11,7 @@ export const destinations = [
     highlights: ['Taj Mahal', 'Agra Fort', 'Mehtab Bagh', 'Itmad-ud-Daulah', 'Marble inlay workshops'],
     bestTime: 'Oct – Mar',
     drive: 'Start here · 0 km',
-    image: img('taj', 1280),
+    image: img('taj', 1400),
   },
   {
     slug: 'fatehpur-sikri',
@@ -23,7 +23,7 @@ export const destinations = [
     highlights: ['Buland Darwaza', 'Jama Masjid', 'Diwan-i-Khas', 'Panch Mahal', 'Tomb of Salim Chishti'],
     bestTime: 'Oct – Mar',
     drive: '40 km from Agra',
-    image: img('fatehpur', 1280),
+    image: img('fatehpur', 1400),
   },
   {
     slug: 'mathura-vrindavan',
@@ -35,7 +35,7 @@ export const destinations = [
     highlights: ['Krishna Janmabhoomi', 'Vishram Ghat', 'Banke Bihari Temple', 'ISKCON Temple', 'Prem Mandir'],
     bestTime: 'Oct – Mar',
     drive: '65 km from Fatehpur Sikri',
-    image: img('vrindavan', 1280),
+    image: img('vrindavan', 1400),
   },
 ]
 

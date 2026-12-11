@@ -6,7 +6,7 @@ export const site = {
   description:
     'Private day tours and short escapes across Agra, Fatehpur Sikri, Mathura and Vrindavan. Made for curious travellers, quoted on WhatsApp.',
   contact: {
-    whatsapp: '', // e.g. '919876543210'
+    whatsapp: '910000000000', // e.g. '919876543210'
     email: '', // e.g. 'hello@tripmotion.in'
     phone: '', // display string, e.g. '+91 98765 43210'
     instagram: '', // e.g. 'https://instagram.com/yourhandle'

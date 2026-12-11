@@ -20,8 +20,8 @@ const dist = [
 
 export default function RouteMap() {
   return (
-    <figure className="rounded-t-[10rem] rounded-b-3xl bg-white/95 p-8 pt-14 text-ink shadow-2xl ring-1 ring-ink/10 backdrop-blur">
-      <svg viewBox="0 0 390 300" role="img" aria-label="Authentic route: Agra to Fatehpur Sikri and back, then Agra to Mathura 60 km, then Vrindavan 15 km" className="w-full">
+    <figure className="mx-auto max-w-md rounded-t-[10rem] rounded-b-3xl bg-white/95 p-5 pt-10 text-ink shadow-2xl ring-1 ring-ink/10 backdrop-blur sm:p-8 sm:pt-14">
+      <svg viewBox="0 0 390 300" role="img" aria-label="Authentic route: Agra to Fatehpur Sikri and back, then Agra to Mathura 60 km, then Vrindavan 15 km" className="h-auto w-full">
         {/* Side trip: Agra ↔ Fatehpur Sikri */}
         <path d={spurOut} pathLength="1" className="route-line" fill="none" stroke="#b26a00" strokeWidth="2.5" strokeLinecap="round" strokeDasharray="1" opacity=".8" />
         <path d={spurBack} pathLength="1" className="route-line" fill="none" stroke="#b26a00" strokeWidth="2.5" strokeLinecap="round" strokeDasharray="1" opacity=".55" />
@@ -49,7 +49,7 @@ export default function RouteMap() {
           <animateMotion dur="7s" repeatCount="indefinite" path={`${toMathura} ${toVrindavan}`} />
         </circle>
       </svg>
-      <figcaption className="mt-3 text-center text-sm text-slate-600">
+      <figcaption className="mt-3 text-center text-xs leading-relaxed text-slate-600 sm:text-sm">
         Agra ↔ Fatehpur Sikri is a side trip. The Braj road runs north to Mathura, then Vrindavan.
       </figcaption>
     </figure>

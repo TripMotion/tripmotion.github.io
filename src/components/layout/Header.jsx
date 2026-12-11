@@ -21,8 +21,8 @@ export default function Header() {
     `py-1 text-[15px] font-medium transition-colors hover:text-brand-light ${solid ? 'text-ink' : 'text-white'} ${isActive ? 'border-b-2 border-brand-light' : 'border-b-2 border-transparent'}`
   return (
     <header className={`fixed inset-x-0 top-0 z-50 transition-colors ${solid ? 'bg-white shadow-sm' : 'bg-transparent'}`}>
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
-        <Link to="/" aria-label="TripMotion home" className={solid ? 'text-ink' : 'text-white'}><Logo /></Link>
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5">
+        <Link to="/" aria-label="TripMotion home" className={`min-w-0 shrink ${solid ? 'text-ink' : 'text-white'}`}><Logo /></Link>
         <div className="hidden items-center gap-7 md:flex">
           <nav className="flex items-center gap-7">
             {nav.map((n) => <NavLink key={n.to} to={n.to} end={n.to === '/'} className={link}>{n.label}</NavLink>)}
@@ -34,14 +34,14 @@ export default function Header() {
             Get a quote
           </EnquiryButton>
         </div>
-        <button aria-label="Toggle menu" aria-expanded={open} onClick={() => setOpen(!open)} className={`md:hidden ${solid ? 'text-ink' : 'text-white'}`}>
+        <button aria-label="Toggle menu" aria-expanded={open} onClick={() => setOpen(!open)} className={`shrink-0 md:hidden ${solid ? 'text-ink' : 'text-white'}`}>
           {open ? <X /> : <Menu />}
         </button>
       </div>
       {open && (
         <nav className="flex flex-col border-t border-line bg-white px-5 py-3 md:hidden">
           {nav.map((n) => <NavLink key={n.to} to={n.to} end={n.to === '/'} className="py-3 font-medium text-ink">{n.label}</NavLink>)}
-          <EnquiryButton text={defaultEnquiry} className="my-3 bg-brand text-white">Get a quote</EnquiryButton>
+          <EnquiryButton text={defaultEnquiry} className="my-3 w-full bg-brand text-white">Get a quote</EnquiryButton>
         </nav>
       )}
     </header>

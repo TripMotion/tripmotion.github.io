@@ -21,8 +21,8 @@ export default function Destinations() {
                 <p className="font-semibold text-sea">{d.state} · {d.drive}</p>
                 <h2 className="mt-1">{d.name}: {d.tagline.toLowerCase()}</h2>
                 <p className="mt-4">{d.summary}</p>
-                <ul className="mt-6 grid max-w-md grid-cols-2 gap-x-6 gap-y-2 border-t-2 border-ink pt-5 text-[15px] text-ink">
-                  {d.highlights.map((h) => <li key={h} className="flex items-center gap-2"><Check size={16} className="text-brand" />{h}</li>)}
+                <ul className="mt-6 grid max-w-md grid-cols-1 gap-x-6 gap-y-2 border-t-2 border-ink pt-5 text-[15px] text-ink sm:grid-cols-2">
+                  {d.highlights.map((h) => <li key={h} className="flex items-start gap-2"><Check size={16} className="mt-0.5 shrink-0 text-brand" /><span>{h}</span></li>)}
                 </ul>
                 <p className="mt-5 text-[15px]">Best time to visit: <b className="text-ink">{d.bestTime}</b></p>
                 <div className="mt-7 flex flex-wrap gap-3">

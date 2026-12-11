@@ -9,8 +9,8 @@ export default function Footer() {
   const instagram = instagramLink()
   return (
     <footer className="bg-ink text-white/75">
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 md:grid-cols-3">
-        <div>
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:py-16 md:grid-cols-3">
+        <div className="min-w-0">
           <Logo className="text-white" />
           <p className="mt-4 max-w-xs text-[15px]">{site.tagline}</p>
           <p className="mt-3 max-w-xs text-[13px] text-white/50">Agra · Fatehpur Sikri · Mathura · Vrindavan</p>
@@ -18,9 +18,9 @@ export default function Footer() {
         <ul className="space-y-2 text-[15px]">
           {nav.map((n) => <li key={n.to}><Link to={n.to} className="transition-colors hover:text-brand-light">{n.label}</Link></li>)}
         </ul>
-        <ul className="space-y-2 text-[15px]">
-          {c.phone && <li>{c.phone}</li>}
-          {c.email && <li>{c.email}</li>}
+        <ul className="min-w-0 space-y-2 text-[15px]">
+          {c.phone && <li className="break-words">{c.phone}</li>}
+          {c.email && <li className="break-words">{c.email}</li>}
           {instagram && (
             <li>
               <a href={instagram} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 transition-colors hover:text-brand-light">
@@ -28,8 +28,8 @@ export default function Footer() {
               </a>
             </li>
           )}
-          <li className="flex items-center gap-2"><MapPin size={15} /> {c.location}</li>
-          <li className="flex items-center gap-2"><Calendar size={15} /> {c.hours}</li>
+          <li className="flex items-start gap-2"><MapPin size={15} className="mt-0.5 shrink-0" /><span>{c.location}</span></li>
+          <li className="flex items-start gap-2"><Calendar size={15} className="mt-0.5 shrink-0" /><span>{c.hours}</span></li>
         </ul>
       </div>
       <div className="border-t border-white/10 py-5 text-center text-sm">

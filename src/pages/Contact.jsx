@@ -79,20 +79,20 @@ export default function Contact() {
 
           <Reveal delay={120}>
             {sent ? (
-              <div role="status" className="h-fit rounded-2xl bg-brand/10 p-8">
+              <div role="status" className="h-fit min-w-0 rounded-2xl bg-brand/10 p-6 sm:p-8">
                 <h2 className="text-2xl">Your request is ready.</h2>
                 <p className="mt-3 text-sm">
                   {whatsappConfigured || site.contact.email
                     ? 'Finish sending it in the window that just opened.'
                     : 'Our WhatsApp line is being connected. Copy the request below and send it to us directly.'}
                 </p>
-                <pre className="mt-5 whitespace-pre-wrap rounded-xl bg-white p-4 font-sans text-sm text-ink ring-1 ring-ink/10">{preview}</pre>
-                <button onClick={copy} className="mt-4 inline-flex items-center gap-2 rounded-full border-2 border-brand px-5 py-2 text-sm font-semibold text-brand transition hover:bg-brand hover:text-white">
+                <pre className="mt-5 overflow-x-auto whitespace-pre-wrap break-words rounded-xl bg-white p-4 font-sans text-sm text-ink ring-1 ring-ink/10">{preview}</pre>
+                <button onClick={copy} className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full border-2 border-brand px-5 py-2 text-sm font-semibold text-brand transition hover:bg-brand hover:text-white sm:w-auto">
                   {copied ? <Check size={16} /> : <Copy size={16} />}{copied ? 'Copied' : 'Copy request'}
                 </button>
               </div>
             ) : (
-              <form onSubmit={submit} className="card-lift flex flex-col gap-4 rounded-2xl bg-white p-6 shadow-lg ring-1 ring-ink/5 sm:p-8">
+              <form onSubmit={submit} className="card-lift flex min-w-0 flex-col gap-4 rounded-2xl bg-white p-5 shadow-lg ring-1 ring-ink/5 sm:p-8">
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-sea">Quotation request</p>
                 <div className="grid gap-4 sm:grid-cols-2">
                   <label className={label}>Your name<input required placeholder="Name" value={f.name} onChange={set('name')} className={`mt-2 ${field}`} /></label>
@@ -110,7 +110,7 @@ export default function Contact() {
                 </div>
                 <label className={label}>Travellers<input placeholder="e.g. 2 adults" value={f.travellers} onChange={set('travellers')} className={`mt-2 ${field}`} /></label>
                 <label className={label}>Anything else?<textarea rows="4" placeholder="Sunrise Taj? Fatehpur Sikri? Vrindavan aarti? Tell us…" value={f.message} onChange={set('message')} className={`mt-2 ${field}`} /></label>
-                <button type="submit" className="btn-shine mt-2 rounded-full bg-brand px-8 py-3 font-semibold text-white transition hover:bg-brand-dark">
+                <button type="submit" className="btn-shine mt-2 w-full rounded-full bg-brand px-8 py-3 font-semibold text-white transition hover:bg-brand-dark sm:w-auto">
                   Send quotation request
                 </button>
                 <p className="text-xs text-slate-500">Your details open directly in WhatsApp so nothing gets lost in a form.</p>
